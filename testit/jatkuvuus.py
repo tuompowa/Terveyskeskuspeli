@@ -1,0 +1,17 @@
+# jatkuvuuden hyöty ja lääkärien pysyvyys: lähdön riski talossaolovuosien mukaan, ensimmäisen vuoden asetus, hyödyn kasvu vuosien myötä
+exec(open("pohja_t36.py",encoding="utf-8").read().rsplit("if __name__",1)[0])
+with P() as p:
+ b=p.chromium.launch(channel='chrome');er=[];g=b.new_context(viewport={'width':390,'height':860}).new_page();g.set_default_timeout(0);g.on('pageerror',lambda e:er.append(str(e.stack)[:900]));g.route('**/*google*/**',lambda r:r.abort());g.goto(__import__('pathlib').Path('tmp.html').resolve().as_uri()+'');g.evaluate("s=>localStorage.setItem('tkmanageri1',s)",V1);g.reload();g.wait_for_timeout(300);g.click('#tkys .go');ev=lambda c:g.evaluate("c=>EV(c)",c);ev(SET);ev(H);ev(V)
+ print(ev("""(()=>{const o=[],HI={kii:1,kon:1,kiiV:1,konV:1};let vir=0;
+ /* kaavat */
+ o.push('w '+[0,1,4,9,19].map(v=>lahW(v).toFixed(3)).join(' ')+' | päivystys '+[0,1,2,3,5,10,15,30].map(v=>jkF(JKP,v).toFixed(3)).join(' ')+' | sairaala '+[0,1,3,5,15].map(v=>jkF(JKS,v)).join(' '));
+ /* 1) lähtö: osuus vuosista, jona ainakin yksi lähtee, kun kaikki ovat uusia ja kun puolet on ollut 10 vuotta */
+ for(const[lk,mo]of[[25,0],[25,1],[60,0],[60,1]]){S.lkr.lkv=lk;const Va=S.lkr.L.filter(g=>g.ty===1);S.lkr.L.forEach(g=>{delete g.tv});if(mo)Va.forEach((g,i)=>{if(i%2)g.tv=10});let c=0,u=0,v=0;const M=400;for(let s=1;s<=M;s++){S.sim={tva:30,sie:s*13+1,mu:[],hil:HI};const e=smC().ev.filter(e=>e.ty==='l')[0];if(e){c++;vTv(tjN(e.id))>5?v++:u++}}const od=lahY();o.push(`asetus ${lk} %, ${mo?'puolet 10 v talossa':'kaikki uusia'} (n ${Va.length}): malli ${(od*100).toFixed(1)} %, laskettu ${(c/M*100).toFixed(1)} %, uusia ${u}, kauan olleita ${v}`);if(Math.abs(c/M-od)>.08||!mo&&Math.abs(od-lk/100)>1e-9)vir++}
+ S.lkr.L.forEach(g=>{delete g.tv});S.lkr.lkv=0;
+ S.sim={tva:30,sie:11,mu:[],hil:HI};const r=smC();if(r.jh.sai!==0||Math.abs(r.jh.os.reduce((a,b)=>a+b,0)+r.il-r.elo)>0)vir++;o.push('vuosi 1 '+JSON.stringify({...r.jh,os:r.jh.os.slice(0,3)}));o.push('virheitä '+vir);return o.join('\\n')})()"""),er)
+ # 2) hyöty vuosien myötä, kun kukaan ei lähde
+ ev("S.vae.pop=8000;johda();S.lkr.lkv=0;S.lkr.L.forEach(g=>{g.ty=1;delete g.kk;g.al=0});S.vah={vk1:75,vk2:100,vk3:75,vms:1};S.gok=1;S.sim={tva:30,sie:5}")
+ for n in range(1,18):
+  print(ev("""(()=>{const n=vN();if(n>1){let z=0;const M=()=>lkL().filter(g=>!lkR(g));while(M().length&&z++<300){const g=M()[0];if(erO(g)&&!g.vu)v2Tee('mvu_'+g.id,1);else if(erO(g)&&g.te==null)v2Tee('mte_'+g.id,12);else if(g.sj==null)v2Tee('msj_'+g.id,0);else v2Tee('msa_'+g.id,0)}for(const z of vLaa().pa)S.vaih.c[z.g.id]={tee:1,kk:0};vSov();S.vuo.a1=1;S.vuo.a2=1;S.vuo.sai=1;S.vuo.lom=1;S.vaih.tap=1;S.vaih.tas=1}S.cok=1;S.sis='sim';S.sim.tva=30;smBk();S.sis=0;S.sim.hil={kii:1,kon:1,kiiV:1,konV:1};let z=0;while(z++<30){const e=smC().ev[0];if(!e)break;smP.v0=e.ty==='k'?{lis:99}:{tee:1,kk:0,os:100,sek:1};smP.sek=[];smP.vj=0;const m=smMod(e);if(!m)return 'ei mod '+JSON.stringify(e);S.sim.mu=[...(S.sim.mu||[]),m]}S.sim.a1=1;S.bok=1;const r=smC(),j=r.jh;if(n===1){const J=jaU();if(J.U.length)S.vah.ja={k:jaK(),tap:3,tas:1,ker:{}}}
+  const s=['vuosi',n,'päiv',r.paA.toFixed(3),'vältetty',j.pai.toFixed(0),'='+jkPr(r).toFixed(1)+'%','kii',j.kii.toFixed(0),'uus',j.uus.toFixed(0),'kon',j.kon.toFixed(1),'sair',j.sai.toFixed(1),'os ka',(j.os.reduce((a,x,i)=>a+x*i,0)/j.os.reduce((a,b)=>a+b,0)).toFixed(1),'yksi lääkäri lähtisi (15 %)',(100*(1-Math.exp(Math.log(.85)*lahW(vTv(r.D[0]))))).toFixed(1)].join(' ');v2Al();S.sis=0;return s+(vN()===n+1?'':' EI ALKANUT')})()"""),flush=True)
+ print(er)

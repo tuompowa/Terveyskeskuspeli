@@ -1,0 +1,31 @@
+name: Julkaise peli
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  kokoa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 koonti.py && python3 verkkosivu.py
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: sivusto
+  julkaise:
+    needs: kokoa
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.sivu.outputs.page_url }}
+    steps:
+      - id: sivu
+        uses: actions/deploy-pages@v4

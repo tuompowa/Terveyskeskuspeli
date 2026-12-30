@@ -1,0 +1,7 @@
+exec(open("pohja_t33.py",encoding="utf-8").read().split("if __name__")[0])
+V="S.vuo={sai:1,spm:5,sie:1,arv:1,lom:1,a1:1,a2:1};S.cst=6;S.cyh=1;S.cok=1;S.mit[19]=1;S.sim={};tavoite()"
+if __name__=='__main__':
+ with P() as p:
+  b=p.chromium.launch(channel='chrome');er=[];g=b.new_page();g.on('pageerror',lambda e:er.append(str(e.stack)[:500]));g.route('**/*google*/**',lambda r:r.abort());g.goto(__import__('pathlib').Path('tmp.html').resolve().as_uri()+'');g.evaluate("s=>localStorage.setItem('tkmanageri1',s)",V1);g.reload();g.wait_for_timeout(300);g.click('#tkys .go');ev=lambda c:g.evaluate("c=>EV(c)",c);ev(SET);ev(H);ev(V)
+  print(ev("""(()=>{const o=[];const f=(n,tav)=>{const t=performance.now(),r=smC(tav),dt=performance.now()-t,x=r.x,s=SMO.reduce((a,[k])=>a+x[k],0);o.push([n,tav,'per',r.per.toFixed(0),'uusi',r.N0.uusi,'uud',r.N0.uud,'pah',r.N0.pah,'ERO',s-r.N0.uusi-r.N0.lis,JSON.stringify(x),'la',r.la.toFixed(2),'oma',(r.oms*100).toFixed(0),'med',r.med.toFixed(1),'p90',r.p90.toFixed(1),'max',(r.odo.at(-1)||0).toFixed(0),'in',(r.inA/r.odN).toFixed(2),'pä',r.paA.toFixed(2),'jono max',smMx(r),'hs',r.hs,dt.toFixed(0)+'ms'].join(' '))};
+  for(const q of[14,30,90])f('SUOMI2022 tavoite3',q);S.jat.kaik=.9;johda();for(const q of[14,30,90])f('tavoite0.9',q);S.jat.kaik=3;johda();S.lkr.L=[];lkTee('es',2);S.lkr.lky=1;S.tyj={};tjTee('ehk',0);tjTee('pva',2);tjTee('ohe',0);S.tyj.es=[esiP()[0].id];o.push('lääkäreitä '+tjL().length);for(const q of[14,30,90])f('TAVOITEHENKILÖSTÖ',q);S.vot={vki:2,vkn:2};f('sama ilman kiirettä',30);return o.join('\\n')})()"""),er)

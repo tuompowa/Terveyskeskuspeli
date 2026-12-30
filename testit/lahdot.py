@@ -1,0 +1,7 @@
+exec(open("pohja_t36.py",encoding="utf-8").read().rsplit("if __name__",1)[0])
+with P() as p:
+ b=p.chromium.launch(channel='chrome');er=[];g=b.new_context(viewport={'width':390,'height':860}).new_page();g.on('pageerror',lambda e:er.append(str(e.stack)[:500]));g.route('**/*google*/**',lambda r:r.abort());g.goto(__import__('pathlib').Path('tmp.html').resolve().as_uri()+'');g.evaluate("s=>localStorage.setItem('tkmanageri1',s)",V1);g.reload();g.wait_for_timeout(300);g.click('#tkys .go');ev=lambda c:g.evaluate("c=>EV(c)",c);ev(SET);ev(H);ev(V)
+ # todellinen moottori: pelataan vuosi loppuun, lasketaan lähdöt
+ print(ev("""(()=>{const o=[];for(const[p,ka]of[[10,3],[10,.9],[25,3],[73,3]]){S.lkr.lkv=p;S.jat.kaik=ka;johda();const c=[0,0,0,0];let al=0;const M=p===10?500:250;for(let s=1;s<=M;s++){S.sim={tva:30,sie:s*7+3,mu:[],hil:{kii:1,kon:1,kiiV:1,konV:1}};let n=0,z=0;while(z++<15){const e=smC().ev[0];if(!e)break;if(e.ty==='l'){n++;if(e.t<90)al++}smP.v0={tee:2,l:0,kk:0,os:100,sek:1};smP.sek=smNyt(()=>smSek(e.id,e.e-1));S.sim.mu=[...S.sim.mu,smMod(e)]}c[Math.min(3,n)]++}o.push('asetus '+p+' %, tavoite '+ka+': ainakin yksi lähtee '+((M-c[0])/M*100).toFixed(1)+' %, 0/1/2/3+ = '+c.join('/')+' / '+M)}return o.join('\\n')})()"""))
+ ev(SET);ev("S.sis='lka';S.lst=LKX?0:0") if 0 else None
+ ev("sisaan('lka');S.lst=cur().X.indexOf('vai14');piirraK();sis.scrollTop=100");g.wait_for_timeout(300);g.screenshot(path='m.png');print(g.inner_text('#sisa')[:900],er)

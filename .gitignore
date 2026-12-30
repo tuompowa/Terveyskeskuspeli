@@ -1,0 +1,10 @@
+sivusto/
+index.html
+testit/index.html
+testit/tmp.html
+testit/x.js
+testit/*.png
+__pycache__/
+node_modules/
+testit/tallennus.json
+testit/*.json
