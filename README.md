@@ -2,7 +2,7 @@
 
 Suomenkielinen selainpeli omalääkärimallista. Perustat terveyskeskuksen, palkkaat lääkärit ja johdat sitä enintään 30 vuotta.
 
-**Pelaa:** https://tuompowa.github.io/terveyskeskuspeli/
+**Pelaa:** https://tuompowa.github.io/Terveyskeskuspeli/
 
 Peli toimii puhelimella ja tietokoneella ilman asennusta tai tunnusta. Laskenta tehdään omalla laitteellasi, ja peli tallentuu omaan selaimeesi. Selain voi poistaa tallennuksen, jos tyhjennät sen tiedot tai et avaa peliä pitkään aikaan. Tallenna siksi pitkä peli tiedostoon: Valikko, Tallenna tiedostoon.
 
